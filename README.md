@@ -39,10 +39,14 @@ Cada etapa é um módulo com uma única responsabilidade, e o `pipeline` apenas 
 
 | Tabela | Conteúdo | Chave única |
 |---|---|---|
-| `prices` | `asset_id`, `ts` (timestamptz, UTC), `price_usd`, `market_cap`, `volume`, `status` (`ok` ou `suspeito`), `run_id` | `(asset_id, ts)` |
+| `prices` | `asset_id`, `ts` (timestamptz, UTC), `name`, `symbol`, `price_usd`, `market_cap`, `volume`, `change_percentage_24h`, `status` (`ok` ou `suspeito`), `run_id` | `(asset_id, ts)` |
 | `rejected_records` | registro original, regra violada, motivo, `run_id`, data | id próprio |
 | `etl_runs` | `run_id`, início, fim, fonte, lidos, válidos, suspeitos, rejeitados, status final, erro | `run_id` |
 | `watermarks` | `asset_id`, último `ts` carregado | `asset_id` |
+
+Campos obrigatórios de `prices`: `asset_id`, `ts`, `name`, `symbol`, `price_usd`, `status`, `run_id`. Podem ser nulos: `market_cap`, `volume` e `change_percentage_24h`.
+
+`price_usd`, `market_cap` e `volume` são `Numeric`; `change_percentage_24h` é uma porcentagem, em `float`. No backfill, `name` e `symbol` vêm da listagem de moedas da API, e `change_percentage_24h` fica nulo.
 
 ## Regras de validação
 
