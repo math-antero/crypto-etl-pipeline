@@ -2,7 +2,7 @@
 
 Pipeline ETL em Python que extrai preços de criptomoedas de uma API pública, valida os dados e os carrega em PostgreSQL de forma **idempotente** e **incremental**.
 
-> **Status:** em desenvolvimento. O planejamento está concluído e a implementação segue por marcos (veja o [Roadmap](#roadmap)). As seções de uso descrevem o comportamento **previsto** e serão ajustadas conforme cada marco for entregue.
+> **Status:** em desenvolvimento. O planejamento e o M0 (setup) estão concluídos, e a implementação segue por marcos (veja o [Roadmap](#roadmap)). As seções de uso descrevem o comportamento **previsto** e serão ajustadas conforme cada marco for entregue.
 
 ## Sobre
 
@@ -170,7 +170,7 @@ ruff check .
 
 ## Roadmap
 
-- [ ] **M0** Setup: repositório, ambiente virtual, Docker com PostgreSQL, `pytest` e `ruff`
+- [x] **M0** Setup: repositório, ambiente virtual, Docker com PostgreSQL, `pytest` e `ruff`
 - [ ] **M1** Extract: cliente da API com retry e backoff, JSON bruto em disco
 - [ ] **M2** Transform: schema fixo, conversões de tipo e fuso, testes unitários
 - [ ] **M3** Load: modelos SQLAlchemy, upsert idempotente em transação
