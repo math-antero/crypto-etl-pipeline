@@ -1,5 +1,5 @@
 import os
-from pprint import pprint  #módulo Operating System
+from pprint import pprint  #importa a função pprint para imprimir objetos de forma legível
 
 import requests  #módulo Requests para fazer requisições HTTP
 from dotenv import load_dotenv
