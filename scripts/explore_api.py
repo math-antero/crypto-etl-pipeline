@@ -1,7 +1,8 @@
 import os
-import requests #módulo Requests para fazer requisições HTTP
+from pprint import pprint  #módulo Operating System
+
+import requests  #módulo Requests para fazer requisições HTTP
 from dotenv import load_dotenv
-from pprint import pprint #módulo Operating System
 
 load_dotenv() #Carrega as variáveis de ambiente do arquivo .env
 
